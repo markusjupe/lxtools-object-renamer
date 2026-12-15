@@ -80,9 +80,3 @@ Verified on BIG-IP 21.1.0.4: packages installed over REST and the worker respond
 - **Partitions**: objects are listed and filtered by partition, but partition moves are not supported; renames stay within the same folder.
 - **Out of scope**: route domains, trunks, interfaces, and pools or virtual servers that are managed by AS3/FAST or iApps (use the declaration or the iApp for those).
 - **Pool references**: a pool is re-pointed only in virtual servers (`ltm virtual.pool`). iRules, policies and other references that name the pool are blockers, and must be changed first.
-
-## Assumptions (verify on a test system)
-- `validateOnly` on `PATCH /mgmt/tm/transaction/<id>` is supported by the TMOS version in use. If it is not, the dry-run fails and execute stays locked.
-- Local worker access via `http://localhost:8100` with `admin:` (same pattern as AS3/DO).
-- The REST resource property names (e.g. `tmInterface`, `interfacesReference.items`) match versions 15.1 to 17.x.
-- The logic has not been tested against an mcpd mock or a real BIG-IP beyond the read-only checks listed above. Pool member payloads and re-created virtual servers still need a dry-run on the device.
